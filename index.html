@@ -36,9 +36,9 @@ h1{font-size:clamp(34px,10vw,46px);line-height:1.05;font-weight:700;letter-spaci
 .lv{display:grid;gap:12px}
 .lv button{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;min-height:98px;padding:0 18px;border-radius:14px;background:var(--tint);overflow:hidden;text-align:left}
 .lv button:active{transform:scale(.985)}
-.lv i{position:absolute;left:0;bottom:0;height:6px;background:var(--omr)}
+
 .lv b{font-size:23px;line-height:1.2}
-.lv small{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+
 .st{display:flex;gap:2px}
 .st svg{width:30px;height:30px;stroke:var(--omr);stroke-width:1.6;fill:none;stroke-linejoin:round}
 .st .on{fill:var(--ink);stroke:var(--ink)}
@@ -2056,8 +2056,8 @@ function draw() {
   for (const v of ['home', 'quiz', 'end']) $(v).hidden = S.view !== v;
   if (S.view === 'home') {
     for (const d of ['ek', 'ke']) $(d).setAttribute('aria-pressed', rec.dir === d);
-    $('levels').innerHTML = [1, 2, 3].map(s => { const t = level(s).length, n = seenOf(s).size;
-      return `<button type="button" id="lv${s}" data-s="${s}">${stars(s)}<b>${NAME[s]}</b><small>${n ? n + ' / ' : ''}${t}단어</small><i style="width:${n / t * 100}%"></i></button>`; }).join('');
+    $('levels').innerHTML = [1, 2, 3].map(s => {
+      return `<button type="button" id="lv${s}" data-s="${s}">${stars(s)}<b>${NAME[s]}</b></button>`; }).join('');
     return;
   }
   const dirName = S.dir === 'ek' ? '영어 → 우리말' : '우리말 → 영어';
