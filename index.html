@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>수능 기출 영단어</title>
+<meta name="claude:search" content="수능 영어 기출문제지에 나온 단어를 5지선다로 푸는 모바일 단어 퀴즈. 별 1개(쉬움), 2개(보통), 3개(어려움) 중 하나를 고르면 바로 20문제가 시작된다. 영어를 보고 우리말 뜻 고르기, 우리말 뜻을 보고 영어 고르기 두 가지 유형이 있다. OMR 답안지를 닮은 분홍색 화면. 영단어 퀴즈, 단어장, vocabulary quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Source+Serif+4:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1417);--ink:light-dark(#1a1518,#f8eef1);--omr:light-dark(#d32f62,#ff86a5);--tint:light-dark(#fde4eb,#3a2029);--soft:light-dark(#6d5a61,#c5adb5);--ok:light-dark(#0b7a6f,#12857a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--omr);outline-offset:2px}
+h1,h2,p,ul{margin:0;padding:0}
+.en{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+[hidden]{display:none!important}
+/* OMR 답안지 가장자리의 검은 인식 표시 */
+main{min-height:100%;max-width:560px;margin:0 auto;padding:20px 34px 20px 20px;display:flex;flex-direction:column;position:relative}
+main::after{content:"";position:absolute;inset:0 0 0 auto;width:14px;background:repeating-linear-gradient(var(--ink) 0 5px,transparent 5px 22px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="home">
+<style>
+#home{gap:18px;justify-content:center}
+h1{font-size:clamp(34px,10vw,46px);line-height:1.05;font-weight:700;letter-spacing:-.03em}
+#home>p{color:var(--soft);font-size:15px}
+.dir{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--omr);border-radius:28px;overflow:hidden}
+.dir button{min-height:50px;font-weight:600;color:var(--omr)}
+.dir button[aria-pressed=true]{background:var(--omr);color:var(--bg)}
+.lv{display:grid;gap:12px}
+.lv button{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;min-height:98px;padding:0 18px;border-radius:14px;background:var(--tint);overflow:hidden;text-align:left}
+.lv button:active{transform:scale(.985)}
+.lv i{position:absolute;left:0;bottom:0;height:6px;background:var(--omr)}
+.lv b{font-size:23px;line-height:1.2}
+.lv small{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.st{display:flex;gap:2px}
+.st svg{width:30px;height:30px;stroke:var(--omr);stroke-width:1.6;fill:none;stroke-linejoin:round}
+.st .on{fill:var(--ink);stroke:var(--ink)}
+.bar .st svg{width:18px;height:18px}
+</style>
+<h1>수능 기출 영단어</h1>
+<p>2018~2027학년도 영어 문제에 출제된 단어 학습</p>
+<div class="dir" role="group" aria-label="문제 유형">
+<button id="ek" type="button">영어 → 우리말</button><button id="ke" type="button">우리말 → 영어</button>
+</div>
+<div class="lv" id="levels"></div>
+<p>별을 누르면 바로 20문제가 시작됩니다.</p>
+</main>
+
+<main id="quiz" hidden>
+<style>
+#quiz{gap:14px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}
+.bar button{min-height:44px;padding-right:12px;color:var(--soft);font-weight:600}
+.omr{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}
+.omr span{height:18px;border:1.5px solid var(--omr);border-radius:9px}
+.omr .o{background:var(--ok);border-color:var(--ok)}
+.omr .x{background:var(--ink);border-color:var(--ink)}
+.omr .now{background:var(--tint);border-width:3px}
+#ask{flex:1;min-height:104px;display:grid;place-items:center;text-align:center;line-height:1.25;font-size:29px;font-weight:700}
+#ask:focus{outline:0}
+.op{display:grid;gap:8px}
+.op button{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:14px;min-height:58px;padding:6px 14px;border:1.5px solid var(--omr);border-radius:12px;text-align:left;font-size:18px;line-height:1.3}
+.op button.en{font-size:20px}
+.op em{display:grid;place-items:center;width:26px;height:36px;border:1.5px solid var(--omr);border-radius:13px;color:var(--omr);font:600 15px "IBM Plex Sans KR",sans-serif}
+.op small{font:400 14px/1.3 "IBM Plex Sans KR",sans-serif;color:var(--soft);text-align:right}
+.op.done button{cursor:default;border-color:var(--tint)}
+.op .good{background:var(--ok);border-color:var(--ok)!important;color:#fff}
+.op .good em{background:#fff;border-color:#fff;color:#0b7a6f}.op .good small{color:#fff}
+.op .bad{background:var(--tint)}
+.op .bad em{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.op .bad s{text-decoration-thickness:2px}.op s{text-decoration:none}.op .bad s{text-decoration-line:line-through}
+.go{min-height:54px;border-radius:27px;background:var(--omr);color:var(--bg);font-weight:700;font-size:18px;width:100%}
+.go.line{background:none;border:2px solid var(--omr);color:var(--omr)}
+.off{visibility:hidden}
+</style>
+<div class="bar"><button id="back" type="button">← 난이도 선택</button><span id="lvl"></span><span id="cnt"></span></div>
+<div class="omr" id="omr" aria-hidden="true"></div>
+<h2 id="ask" tabindex="-1"></h2>
+<div class="op" id="ops"></div>
+<button class="go off" id="next" type="button">다음 문제</button>
+<p id="say" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+</main>
+
+<main id="end" hidden>
+<style>
+#end{gap:16px}
+#score{font-size:clamp(56px,18vw,84px);line-height:1;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:12px}
+#score span{color:var(--soft);font-size:.45em;font-weight:600;letter-spacing:0}
+#miss{list-style:none;border-top:2px solid var(--ink)}
+#miss li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--tint)}
+#miss .en{font-size:19px;overflow-wrap:anywhere}
+.acts{display:grid;gap:10px;margin-top:auto;position:sticky;bottom:0;background:var(--bg);padding:10px 0 4px}
+</style>
+<div class="bar"><span id="elvl"></span><span id="edir"></span></div>
+<h2 id="score"></h2>
+<p id="mt"></p>
+<ul id="miss"></ul>
+<div class="acts">
+<button class="go" id="again" type="button">틀린 단어만 다시 풀기</button>
+<button class="go line" id="more" type="button">다음 20문제</button>
+<button class="go line" id="home2" type="button">난이도 선택</button>
+</div>
+</main>
+
+<script>
+{
+/* ===== 단어 목록: 별개수|품사|영어|우리말 뜻  (뜻을 고치려면 이 줄만 수정) ===== */
+const DATA = `
+1|v|accept|받아들이다
+1|v|achieve|성취하다
+1|v|admit|인정하다
+1|v|advise|조언하다
+1|v|affect|영향을 미치다
+1|v|afford|~할 여유가 있다
+1|v|announce|발표하다
+1|v|apologize|사과하다
+1|v|argue|주장하다
+1|v|arrange|준비하다, 배열하다
+1|v|attract|끌어들이다
+1|v|avoid|피하다
+1|v|behave|행동하다
+1|v|belong|속하다
+1|v|borrow|빌리다
+1|v|breathe|숨 쉬다
+1|v|broadcast|방송하다
+1|v|bury|묻다
+1|v|cancel|취소하다
+1|v|celebrate|축하하다, 기념하다
+1|v|chase|뒤쫓다
+1|v|cheer|환호하다, 응원하다
+1|v|climb|오르다
+1|v|collect|모으다, 수집하다
+1|v|combine|결합하다
+1|v|communicate|의사소통하다
+1|v|compare|비교하다
+1|v|compete|경쟁하다
+1|v|complain|불평하다
+1|v|concentrate|집중하다
+1|v|confirm|확인하다
+1|v|confuse|혼란스럽게 하다
+1|v|connect|연결하다
+1|v|consider|고려하다
+1|v|contain|포함하다, 담고 있다
+1|v|contribute|기여하다
+1|v|convince|납득시키다
+1|v|create|창조하다, 만들어 내다
+1|v|decrease|감소하다
+1|v|defend|방어하다
+1|v|delay|미루다
+1|v|deliver|배달하다, 전달하다
+1|v|depend|의존하다
+1|v|describe|묘사하다
+1|v|destroy|파괴하다
+1|v|develop|발달시키다, 개발하다
+1|v|disappear|사라지다
+1|v|discover|발견하다
+1|v|discuss|논의하다
+1|v|divide|나누다
+1|v|donate|기부하다
+1|v|earn|(돈을) 벌다
+1|v|educate|교육하다
+1|v|encourage|격려하다
+1|v|examine|조사하다, 검사하다
+1|v|exist|존재하다
+1|v|expand|확장하다
+1|v|expect|기대하다, 예상하다
+1|v|explain|설명하다
+1|v|explore|탐험하다, 탐구하다
+1|v|express|표현하다
+1|v|gather|모으다, 모이다
+1|v|greet|인사하다, 맞이하다
+1|v|handle|다루다, 처리하다
+1|v|hide|숨기다
+1|v|hire|고용하다
+1|v|identify|확인하다, 식별하다
+1|v|ignore|무시하다
+1|v|imagine|상상하다
+1|v|improve|향상시키다, 개선하다
+1|v|include|포함하다
+1|v|increase|증가하다
+1|v|inform|알리다
+1|v|inspire|영감을 주다
+1|v|invent|발명하다
+1|v|invest|투자하다
+1|v|invite|초대하다
+1|v|judge|판단하다
+1|v|lend|빌려주다
+1|v|manage|관리하다, 해내다
+1|v|measure|측정하다
+1|v|observe|관찰하다
+1|v|obtain|얻다, 획득하다
+1|v|occur|일어나다, 발생하다
+1|v|organize|조직하다, 정리하다
+1|v|participate|참가하다
+1|v|persuade|설득하다
+1|v|predict|예측하다
+1|v|prefer|선호하다
+1|v|prepare|준비하다
+1|v|preserve|보존하다
+1|v|prevent|막다, 예방하다
+1|v|produce|생산하다
+1|v|protect|보호하다
+1|v|prove|증명하다
+1|v|provide|제공하다
+1|v|publish|출판하다
+1|v|punish|처벌하다
+1|v|purchase|구매하다
+1|v|realize|깨닫다
+1|v|receive|받다
+1|v|recommend|추천하다
+1|v|recover|회복하다
+1|v|recycle|재활용하다
+1|v|reduce|줄이다
+1|v|refuse|거절하다
+1|v|reject|거부하다, 거절하다
+1|v|relax|휴식을 취하다
+1|v|rely|의지하다, 의존하다
+1|v|remind|상기시키다
+1|v|remove|제거하다
+1|v|repair|수리하다
+1|v|repeat|반복하다
+1|v|replace|대체하다
+1|v|represent|나타내다, 대표하다
+1|v|require|요구하다
+1|v|respond|반응하다, 응답하다
+1|v|reveal|드러내다
+1|v|satisfy|만족시키다
+1|v|scream|비명을 지르다
+1|v|select|선택하다
+1|v|settle|정착하다
+1|v|shake|흔들다
+1|v|solve|해결하다
+1|v|spread|퍼뜨리다, 퍼지다
+1|v|succeed|성공하다
+1|v|suffer|고통받다
+1|v|suggest|제안하다
+1|v|surround|둘러싸다
+1|v|survive|살아남다
+1|v|threaten|위협하다
+1|v|translate|번역하다
+1|v|vary|다양하다, 다르다
+1|v|whisper|속삭이다
+1|v|witness|목격하다
+1|v|yell|소리치다
+1|n|ability|능력
+1|n|accident|사고
+1|n|achievement|성취, 업적
+1|n|advantage|장점, 이점
+1|n|advertisement|광고
+1|n|advice|조언
+1|n|agriculture|농업
+1|n|amount|양, 액수
+1|n|ancestor|조상
+1|n|argument|주장, 논쟁
+1|n|arrival|도착
+1|n|attention|주의, 관심
+1|n|attitude|태도
+1|n|audience|청중, 관객
+1|n|author|작가, 저자
+1|n|background|배경
+1|n|behavior|행동
+1|n|belief|믿음, 신념
+1|n|benefit|이익, 혜택
+1|n|birth|출생, 탄생
+1|n|category|범주
+1|n|century|세기, 100년
+1|n|challenge|도전, 어려운 문제
+1|n|charity|자선 (단체)
+1|n|childhood|어린 시절
+1|n|choice|선택
+1|n|citizen|시민
+1|n|climate|기후
+1|n|clothing|의류, 옷
+1|n|colleague|동료
+1|n|comfort|편안함, 위안
+1|n|comparison|비교
+1|n|competition|경쟁, 대회
+1|n|concept|개념
+1|n|conclusion|결론
+1|n|condition|조건, 상태
+1|n|confidence|자신감, 확신
+1|n|conflict|갈등, 충돌
+1|n|conversation|대화
+1|n|courage|용기
+1|n|creativity|창의력
+1|n|crisis|위기
+1|n|crop|농작물
+1|n|culture|문화
+1|n|customer|고객, 손님
+1|n|danger|위험
+1|n|debate|토론, 논쟁
+1|n|debt|빚, 부채
+1|n|decade|10년
+1|n|decision|결정
+1|n|democracy|민주주의
+1|n|depth|깊이
+1|n|desire|욕구, 욕망
+1|n|detail|세부 사항
+1|n|difference|차이
+1|n|difficulty|어려움
+1|n|disaster|재난, 재해
+1|n|discovery|발견
+1|n|disease|질병
+1|n|distance|거리
+1|n|economy|경제
+1|n|effect|영향, 효과
+1|n|effort|노력
+1|n|electricity|전기
+1|n|emergency|비상사태
+1|n|emotion|감정
+1|n|employee|직원, 종업원
+1|n|enemy|적
+1|n|environment|환경
+1|n|equipment|장비
+1|n|evidence|증거
+1|n|exhibition|전시회
+1|n|experiment|실험
+1|n|expert|전문가
+1|n|explanation|설명
+1|n|facility|시설
+1|n|factor|요인, 요소
+1|n|failure|실패
+1|n|fear|두려움
+1|n|freedom|자유
+1|n|friendship|우정
+1|n|fuel|연료
+1|n|function|기능
+1|n|generation|세대
+1|n|growth|성장
+1|n|habit|습관
+1|n|height|높이, 키
+1|n|illness|병, 질환
+1|n|improvement|개선, 향상
+1|n|industry|산업
+1|n|influence|영향(력)
+1|n|injury|부상
+1|n|instrument|도구, 악기
+1|n|invention|발명(품)
+1|n|journey|여행, 여정
+1|n|knowledge|지식
+1|n|labor|노동
+1|n|lack|부족, 결핍
+1|n|language|언어
+1|n|laughter|웃음
+1|n|lecture|강의
+1|n|literature|문학, 문헌
+1|n|loss|손실, 상실
+1|n|majority|대다수
+1|n|material|재료, 물질
+1|n|medicine|약, 의학
+1|n|memory|기억(력)
+1|n|method|방법
+1|n|minority|소수 (집단)
+1|n|mistake|실수
+1|n|muscle|근육
+1|n|nation|국가
+1|n|noise|소음
+1|n|opinion|의견
+1|n|opportunity|기회
+1|n|origin|기원, 유래
+1|n|peace|평화
+1|n|performance|공연, 수행
+1|n|permission|허락, 허가
+1|n|plant|식물
+1|n|pleasure|기쁨, 즐거움
+1|n|poetry|시
+1|n|politician|정치인
+1|n|population|인구, 개체 수
+1|n|possibility|가능성
+1|n|poverty|가난, 빈곤
+1|n|preference|선호
+1|n|pressure|압력, 압박
+1|n|principle|원리, 원칙
+1|n|prize|상, 상품
+1|n|process|과정
+1|n|product|제품, 상품
+1|n|profit|이익, 수익
+1|n|progress|진보, 진전
+1|n|purpose|목적
+1|n|quality|질, 품질
+1|n|quantity|양, 수량
+1|n|reaction|반응
+1|n|reality|현실
+1|n|reason|이유, 이성
+1|n|region|지역
+1|n|relationship|관계
+1|n|reputation|평판, 명성
+1|n|resident|주민, 거주자
+1|n|resource|자원
+1|n|respect|존경, 존중
+1|n|response|반응, 응답
+1|n|responsibility|책임(감)
+1|n|revolution|혁명
+1|n|reward|보상
+1|n|risk|위험 (요소)
+1|n|safety|안전
+1|n|scene|장면, 현장
+1|n|shade|그늘
+1|n|shelter|피난처, 은신처
+1|n|silence|침묵, 고요
+1|n|similarity|유사점
+1|n|situation|상황
+1|n|skill|기술, 솜씨
+1|n|society|사회
+1|n|soil|토양, 흙
+1|n|soldier|군인
+1|n|solution|해결책
+1|n|species|(생물의) 종
+1|n|strategy|전략
+1|n|strength|힘, 강점
+1|n|structure|구조
+1|n|success|성공
+1|n|suggestion|제안
+1|n|surface|표면
+1|n|survey|(설문) 조사
+1|n|survival|생존
+1|n|symbol|상징
+1|n|talent|재능
+1|n|task|과제, 일
+1|n|temperature|온도, 기온
+1|n|theory|이론
+1|n|threat|위협
+1|n|tool|도구
+1|n|tradition|전통
+1|n|traffic|교통(량)
+1|n|treasure|보물
+1|n|trend|경향, 추세
+1|n|trust|신뢰
+1|n|truth|진실, 사실
+1|n|universe|우주
+1|n|vacation|휴가, 방학
+1|n|value|가치
+1|n|vehicle|차량, 탈것
+1|n|victim|피해자, 희생자
+1|n|village|마을
+1|n|vocabulary|어휘
+1|n|volunteer|자원봉사자
+1|n|wealth|부, 재산
+1|n|weight|무게, 체중
+1|n|wildlife|야생 생물
+1|n|wisdom|지혜
+1|a|absent|결석한, 없는
+1|a|active|활동적인, 적극적인
+1|a|actual|실제의
+1|a|afraid|두려워하는
+1|a|alive|살아 있는
+1|a|ancient|고대의
+1|a|annual|매년의, 연간의
+1|a|anxious|불안해하는
+1|a|appropriate|적절한
+1|a|artificial|인공의, 인위적인
+1|a|ashamed|부끄러워하는
+1|a|asleep|잠든
+1|a|attractive|매력적인
+1|a|available|이용할 수 있는
+1|a|aware|알고 있는
+1|a|awkward|어색한
+1|a|boring|지루한
+1|a|brief|짧은, 간단한
+1|a|broad|넓은, 폭넓은
+1|a|calm|차분한, 침착한
+1|a|capable|~할 수 있는, 유능한
+1|a|careful|주의 깊은, 조심하는
+1|a|comfortable|편안한
+1|a|common|흔한, 공통의
+1|a|complex|복잡한
+1|a|confident|자신감 있는, 확신하는
+1|a|convenient|편리한
+1|a|creative|창의적인
+1|a|curious|호기심이 많은, 궁금한
+1|a|daily|매일의, 일상의
+1|a|dangerous|위험한
+1|a|delicious|맛있는
+1|a|delighted|아주 기뻐하는
+1|a|direct|직접적인
+1|a|disappointed|실망한
+1|a|distant|먼, 떨어져 있는
+1|a|effective|효과적인
+1|a|embarrassed|당황한, 창피한
+1|a|empty|비어 있는
+1|a|equal|동등한, 같은
+1|a|essential|필수적인, 본질적인
+1|a|expensive|비싼
+1|a|extra|추가의, 여분의
+1|a|extreme|극단적인, 극도의
+1|a|fair|공정한
+1|a|false|거짓의, 틀린
+1|a|familiar|친숙한, 익숙한
+1|a|flexible|유연한, 융통성 있는
+1|a|foreign|외국의
+1|a|formal|격식을 차린, 형식적인
+1|a|gentle|온화한, 부드러운
+1|a|global|세계적인
+1|a|grateful|감사하는
+1|a|guilty|죄책감을 느끼는, 유죄의
+1|a|harmful|해로운
+1|a|healthy|건강한
+1|a|helpful|도움이 되는
+1|a|historical|역사적인, 역사의
+1|a|huge|거대한
+1|a|illegal|불법의
+1|a|immediate|즉각적인
+1|a|impossible|불가능한
+1|a|independent|독립적인
+1|a|intelligent|똑똑한, 지능이 높은
+1|a|jealous|질투하는
+1|a|legal|합법적인, 법률의
+1|a|lonely|외로운
+1|a|loud|(소리가) 큰, 시끄러운
+1|a|medical|의학의, 의료의
+1|a|mental|정신의, 마음의
+1|a|modern|현대의
+1|a|mysterious|신비한, 이해하기 힘든
+1|a|narrow|좁은
+1|a|necessary|필요한
+1|a|negative|부정적인
+1|a|nervous|긴장한, 초조한
+1|a|normal|정상적인, 보통의
+1|a|official|공식적인
+1|a|ordinary|평범한, 보통의
+1|a|painful|고통스러운
+1|a|peaceful|평화로운
+1|a|personal|개인적인
+1|a|physical|신체의, 물리적인
+1|a|pleasant|즐거운, 기분 좋은
+1|a|political|정치적인
+1|a|popular|인기 있는, 대중적인
+1|a|positive|긍정적인
+1|a|powerful|강력한
+1|a|precious|귀중한, 소중한
+1|a|previous|이전의
+1|a|private|사적인, 개인 소유의
+1|a|public|공공의, 대중의
+1|a|quiet|조용한
+1|a|rapid|빠른, 급속한
+1|a|rare|드문, 희귀한
+1|a|realistic|현실적인
+1|a|recent|최근의
+1|a|regular|규칙적인, 정기적인
+1|a|relieved|안도하는
+1|a|religious|종교의, 종교적인
+1|a|responsible|책임이 있는
+1|a|satisfied|만족한
+1|a|scared|겁먹은, 무서워하는
+1|a|scientific|과학의, 과학적인
+1|a|secret|비밀의
+1|a|sensitive|민감한, 예민한
+1|a|serious|심각한, 진지한
+1|a|sharp|날카로운, 급격한
+1|a|shy|수줍어하는
+1|a|silent|조용한, 말이 없는
+1|a|similar|비슷한, 유사한
+1|a|smooth|매끄러운
+1|a|solid|단단한, 고체의
+1|a|specific|구체적인, 특정한
+1|a|stable|안정된
+1|a|strict|엄격한
+1|a|successful|성공한, 성공적인
+1|a|sudden|갑작스러운
+1|a|suitable|적합한, 알맞은
+1|a|traditional|전통적인
+1|a|tropical|열대의
+1|a|typical|전형적인
+1|a|unique|독특한, 유일한
+1|a|unusual|특이한, 흔치 않은
+1|a|urban|도시의
+1|a|urgent|긴급한
+1|a|valuable|가치 있는, 귀중한
+1|a|various|다양한, 여러 가지의
+1|a|violent|폭력적인, 격렬한
+1|a|visible|눈에 보이는
+1|a|visual|시각의, 시각적인
+1|a|wealthy|부유한
+1|a|wild|야생의
+1|a|wise|현명한
+1|ad|absolutely|절대적으로, 틀림없이
+1|ad|carefully|조심스럽게, 신중하게
+1|ad|certainly|확실히, 틀림없이
+1|ad|completely|완전히
+1|ad|constantly|끊임없이, 계속
+1|ad|currently|현재, 지금
+1|ad|directly|직접, 곧바로
+1|ad|easily|쉽게
+1|ad|especially|특히
+1|ad|eventually|결국, 마침내
+1|ad|exactly|정확히
+1|ad|extremely|극도로, 매우
+1|ad|frequently|자주, 빈번하게
+1|ad|generally|일반적으로, 대개
+1|ad|gently|부드럽게, 온화하게
+1|ad|gradually|점차, 서서히
+1|ad|immediately|즉시, 곧바로
+1|ad|instead|대신에
+1|ad|mainly|주로
+1|ad|nearly|거의
+1|ad|obviously|분명히, 명백히
+1|ad|originally|원래, 처음에는
+1|ad|otherwise|그렇지 않으면
+1|ad|perhaps|아마, 어쩌면
+1|ad|properly|제대로, 적절히
+1|ad|quietly|조용히
+1|ad|rarely|드물게, 좀처럼 ~않는
+1|ad|recently|최근에
+1|ad|regularly|규칙적으로, 정기적으로
+1|ad|safely|안전하게
+1|ad|secretly|몰래, 비밀리에
+1|ad|seriously|심각하게, 진지하게
+1|ad|slightly|약간, 조금
+1|ad|somehow|어떻게든
+1|ad|suddenly|갑자기
+1|ad|therefore|그러므로, 따라서
+1|ad|unfortunately|불행하게도, 유감스럽게도
+1|ad|widely|널리, 폭넓게
+2|v|abandon|버리다, 포기하다
+2|v|absorb|흡수하다
+2|v|accompany|동반하다
+2|v|accomplish|성취하다, 완수하다
+2|v|acknowledge|인정하다
+2|v|acquire|습득하다, 얻다
+2|v|adapt|적응하다
+2|v|adjust|조정하다, 적응하다
+2|v|admire|존경하다, 감탄하다
+2|v|adopt|채택하다, 입양하다
+2|v|alter|바꾸다, 변경하다
+2|v|analyze|분석하다
+2|v|anticipate|예상하다, 기대하다
+2|v|appreciate|감사하다, 진가를 알아보다
+2|v|arise|생기다, 발생하다
+2|v|assemble|모으다, 조립하다
+2|v|assess|평가하다
+2|v|assign|배정하다, 할당하다
+2|v|assist|돕다
+2|v|associate|연관 짓다
+2|v|assume|가정하다, 추정하다
+2|v|attach|붙이다, 첨부하다
+2|v|bind|묶다
+2|v|blame|비난하다, 탓하다
+2|v|boost|증진하다, 북돋우다
+2|v|broaden|넓히다
+2|v|calculate|계산하다
+2|v|capture|포착하다, 붙잡다
+2|v|carve|조각하다, 새기다
+2|v|clarify|명확하게 하다
+2|v|classify|분류하다
+2|v|collaborate|협력하다
+2|v|collapse|붕괴하다, 무너지다
+2|v|commit|저지르다, 헌신하다
+2|v|compose|구성하다, 작곡하다
+2|v|conceal|숨기다, 감추다
+2|v|conclude|결론짓다
+2|v|conduct|수행하다
+2|v|confront|직면하다, 맞서다
+2|v|congratulate|축하하다
+2|v|consist|이루어져 있다
+2|v|construct|건설하다, 구성하다
+2|v|consult|상담하다, 참고하다
+2|v|consume|소비하다
+2|v|convert|전환하다, 바꾸다
+2|v|convey|전달하다
+2|v|cooperate|협력하다
+2|v|cope|대처하다
+2|v|criticize|비판하다
+2|v|cultivate|경작하다, 기르다
+2|v|declare|선언하다
+2|v|decline|감소하다, 거절하다
+2|v|define|정의하다
+2|v|demonstrate|보여 주다, 입증하다
+2|v|deny|부인하다, 거부하다
+2|v|deserve|~을 받을 만하다
+2|v|detect|감지하다, 발견하다
+2|v|determine|결정하다, 알아내다
+2|v|devote|바치다, 쏟다
+2|v|differ|다르다
+2|v|discourage|낙담시키다, 막다
+2|v|distinguish|구별하다
+2|v|distribute|분배하다, 나누어 주다
+2|v|disturb|방해하다, 어지럽히다
+2|v|dominate|지배하다
+2|v|eliminate|제거하다, 없애다
+2|v|embrace|받아들이다, 포용하다
+2|v|emerge|나타나다, 생겨나다
+2|v|emphasize|강조하다
+2|v|employ|고용하다, 사용하다
+2|v|enable|가능하게 하다
+2|v|encounter|마주치다, 접하다
+2|v|endure|견디다, 지속되다
+2|v|engage|참여하다, 관여하다
+2|v|enhance|향상시키다, 높이다
+2|v|enlarge|확대하다
+2|v|ensure|보장하다, 확실하게 하다
+2|v|entertain|즐겁게 하다
+2|v|establish|설립하다, 확립하다
+2|v|estimate|추정하다
+2|v|evaluate|평가하다
+2|v|evolve|진화하다, 발달하다
+2|v|exceed|초과하다, 넘다
+2|v|exclude|제외하다, 배제하다
+2|v|exhibit|보이다, 전시하다
+2|v|expose|노출시키다
+2|v|extend|연장하다, 확장하다
+2|v|fade|서서히 사라지다
+2|v|forbid|금지하다
+2|v|freeze|얼다, 얼리다
+2|v|generate|만들어 내다, 발생시키다
+2|v|glance|흘끗 보다
+2|v|grab|움켜잡다
+2|v|grasp|이해하다, 꽉 쥐다
+2|v|guarantee|보장하다
+2|v|illustrate|(예를 들어) 설명하다
+2|v|imitate|모방하다
+2|v|imply|암시하다, 의미하다
+2|v|impress|깊은 인상을 주다
+2|v|indicate|나타내다, 가리키다
+2|v|insert|삽입하다, 끼워 넣다
+2|v|intend|의도하다, ~할 작정이다
+2|v|interact|상호 작용하다
+2|v|interfere|간섭하다, 방해하다
+2|v|interpret|해석하다
+2|v|interrupt|중단시키다, 가로막다
+2|v|investigate|조사하다, 수사하다
+2|v|involve|포함하다, 관련시키다
+2|v|isolate|고립시키다, 격리하다
+2|v|justify|정당화하다
+2|v|launch|시작하다, 출시하다
+2|v|maintain|유지하다, 주장하다
+2|v|manipulate|조종하다, 조작하다
+2|v|memorize|암기하다
+2|v|minimize|최소화하다
+2|v|modify|수정하다, 변경하다
+2|v|motivate|동기를 부여하다
+2|v|navigate|길을 찾다, 항해하다
+2|v|neglect|소홀히 하다, 방치하다
+2|v|negotiate|협상하다
+2|v|occupy|차지하다
+2|v|operate|작동하다, 운영하다
+2|v|oppose|반대하다
+2|v|overcome|극복하다
+2|v|overlook|간과하다, 못 보고 넘어가다
+2|v|perceive|인지하다, 지각하다
+2|v|permit|허용하다, 허락하다
+2|v|possess|소유하다, 지니다
+2|v|postpone|연기하다
+2|v|pour|붓다, 따르다
+2|v|proceed|진행하다, 나아가다
+2|v|promote|촉진하다, 홍보하다
+2|v|propose|제안하다
+2|v|pursue|추구하다
+2|v|react|반응하다
+2|v|recall|기억해 내다
+2|v|recognize|알아보다, 인식하다
+2|v|reflect|반영하다, 반사하다
+2|v|regard|여기다, 간주하다
+2|v|regulate|규제하다, 조절하다
+2|v|relate|관련시키다
+2|v|relieve|덜어 주다, 완화하다
+2|v|resemble|닮다
+2|v|resist|저항하다
+2|v|resolve|해결하다
+2|v|restore|회복시키다, 복원하다
+2|v|restrict|제한하다
+2|v|retain|유지하다, 보유하다
+2|v|retire|은퇴하다
+2|v|seek|찾다, 구하다
+2|v|sigh|한숨 쉬다
+2|v|simplify|단순화하다
+2|v|spill|엎지르다, 쏟다
+2|v|stare|빤히 쳐다보다
+2|v|strengthen|강화하다
+2|v|struggle|애쓰다, 고군분투하다
+2|v|submit|제출하다
+2|v|surrender|항복하다, 넘겨주다
+2|v|tend|~하는 경향이 있다
+2|v|transfer|옮기다, 이동하다
+2|v|transform|변형시키다, 완전히 바꾸다
+2|v|transmit|전달하다, 전송하다
+2|v|treat|다루다, 치료하다
+2|v|undergo|겪다
+2|v|urge|촉구하다, 강력히 권하다
+2|v|utilize|활용하다
+2|v|violate|위반하다
+2|v|wander|돌아다니다, 헤매다
+2|v|weaken|약화시키다
+2|v|weigh|무게가 ~이다, 무게를 재다
+2|v|wipe|닦다
+2|v|yield|산출하다, 양보하다
+2|n|acceptance|수용, 받아들임
+2|n|accuracy|정확성
+2|n|acquisition|습득, 획득
+2|n|adaptation|적응, 각색
+2|n|admission|입장, 입학
+2|n|alternative|대안
+2|n|ambition|야망, 포부
+2|n|analysis|분석
+2|n|anxiety|불안, 걱정
+2|n|appearance|외모, 겉모습
+2|n|application|적용, 지원(서)
+2|n|approach|접근법
+2|n|architecture|건축(술)
+2|n|aspect|측면, 양상
+2|n|assessment|평가
+2|n|asset|자산
+2|n|association|연관, 협회
+2|n|assumption|가정, 추정
+2|n|atmosphere|대기, 분위기
+2|n|attempt|시도
+2|n|authority|권위, 권한
+2|n|awareness|인식, 의식
+2|n|barrier|장벽, 장애물
+2|n|bias|편견, 편향
+2|n|biology|생물학
+2|n|bond|유대, 결속
+2|n|boundary|경계(선)
+2|n|breakthrough|획기적인 발전
+2|n|budget|예산
+2|n|burden|부담, 짐
+2|n|candidate|후보자, 지원자
+2|n|capacity|능력, 수용력
+2|n|certainty|확실성
+2|n|circumstance|상황, 환경
+2|n|civilization|문명
+2|n|collaboration|협력, 공동 작업
+2|n|combination|결합, 조합
+2|n|commitment|헌신, 약속
+2|n|competitor|경쟁자
+2|n|complexity|복잡성
+2|n|component|(구성) 요소, 부품
+2|n|comprehension|이해(력)
+2|n|concern|걱정, 관심사
+2|n|confusion|혼란
+2|n|consciousness|의식
+2|n|consequence|결과
+2|n|conservation|보존, 보호
+2|n|construction|건설, 구성
+2|n|consumer|소비자
+2|n|consumption|소비
+2|n|contract|계약(서)
+2|n|contrast|대조, 대비
+2|n|contribution|기여, 공헌
+2|n|controversy|논란, 논쟁
+2|n|convention|관습, 관례
+2|n|corporation|기업, 회사
+2|n|creature|생물, 생명체
+2|n|deadline|마감 기한
+2|n|definition|정의
+2|n|demand|요구, 수요
+2|n|departure|출발
+2|n|destination|목적지
+2|n|device|장치, 기기
+2|n|dimension|차원, 측면
+2|n|disposal|처리, 폐기
+2|n|distinction|구별, 차이
+2|n|distribution|분배, 분포
+2|n|diversity|다양성
+2|n|domain|영역, 분야
+2|n|donation|기부(금)
+2|n|doubt|의심
+2|n|duration|지속 기간
+2|n|duty|의무, 직무
+2|n|ecosystem|생태계
+2|n|efficiency|효율(성)
+2|n|element|요소, 성분
+2|n|emission|배출(물)
+2|n|emphasis|강조
+2|n|employment|고용
+2|n|engagement|참여, 관여
+2|n|entertainment|오락
+2|n|equality|평등
+2|n|era|시대
+2|n|essence|본질
+2|n|evaluation|평가
+2|n|evolution|진화, 발전
+2|n|exception|예외
+2|n|existence|존재
+2|n|expansion|확장, 팽창
+2|n|expectation|기대, 예상
+2|n|expense|비용, 지출
+2|n|expertise|전문 지식
+2|n|exploration|탐험, 탐구
+2|n|exposure|노출
+2|n|expression|표현, 표정
+2|n|extent|정도, 범위
+2|n|fiction|소설, 허구
+2|n|flexibility|유연성, 융통성
+2|n|flood|홍수
+2|n|formation|형성
+2|n|fossil|화석
+2|n|foundation|토대, 재단
+2|n|framework|틀, 체계
+2|n|frequency|빈도
+2|n|frustration|좌절(감)
+2|n|gap|격차, 틈
+2|n|gene|유전자
+2|n|guilt|죄책감, 유죄
+2|n|habitat|서식지
+2|n|hypothesis|가설
+2|n|identity|정체성, 신원
+2|n|ignorance|무지
+2|n|imagination|상상(력)
+2|n|impact|영향, 충격
+2|n|impression|인상
+2|n|impulse|충동
+2|n|incident|사건
+2|n|ingredient|재료, 성분
+2|n|innovation|혁신
+2|n|insight|통찰(력)
+2|n|inspiration|영감
+2|n|instinct|본능
+2|n|institution|기관, 제도
+2|n|integration|통합
+2|n|intelligence|지능
+2|n|intention|의도
+2|n|interaction|상호 작용
+2|n|interpretation|해석
+2|n|investment|투자
+2|n|involvement|관여, 참여
+2|n|judgment|판단
+2|n|justice|정의, 공정
+2|n|landscape|풍경, 경관
+2|n|leisure|여가
+2|n|likelihood|가능성
+2|n|limitation|한계, 제약
+2|n|logic|논리
+2|n|maintenance|유지, 관리
+2|n|management|관리, 경영
+2|n|manner|방식, 태도
+2|n|manufacturer|제조업체
+2|n|measurement|측정
+2|n|mechanism|기제, 작동 방식
+2|n|misfortune|불운, 불행
+2|n|morality|도덕(성)
+2|n|motivation|동기 (부여)
+2|n|mythology|신화
+2|n|necessity|필요(성), 필수품
+2|n|norm|규범, 기준
+2|n|notion|개념, 관념
+2|n|nutrient|영양소
+2|n|objection|반대, 이의
+2|n|objective|목표
+2|n|observation|관찰
+2|n|obstacle|장애물
+2|n|occasion|경우, 행사
+2|n|organism|유기체, 생물
+2|n|outcome|결과
+2|n|output|산출(량), 생산량
+2|n|participant|참가자
+2|n|particle|입자
+2|n|passion|열정
+2|n|patience|인내심
+2|n|perception|지각, 인식
+2|n|personality|성격, 개성
+2|n|perspective|관점, 시각
+2|n|phenomenon|현상
+2|n|philosophy|철학
+2|n|pioneer|개척자, 선구자
+2|n|portrait|초상화
+2|n|possession|소유(물)
+2|n|precision|정밀(성), 정확(성)
+2|n|predator|포식자
+2|n|prediction|예측
+2|n|presence|존재, 있음
+2|n|prey|먹이, 사냥감
+2|n|procedure|절차
+2|n|productivity|생산성
+2|n|profession|(전문) 직업
+2|n|proportion|비율
+2|n|proposal|제안(서)
+2|n|prospect|전망, 가능성
+2|n|protection|보호
+2|n|psychology|심리(학)
+2|n|publication|출판(물), 발표
+2|n|pursuit|추구
+2|n|reduction|감소, 축소
+2|n|regulation|규제, 규정
+2|n|rejection|거절, 거부
+2|n|relaxation|휴식, 이완
+2|n|relevance|관련성
+2|n|reliability|신뢰성
+2|n|religion|종교
+2|n|representation|표현, 묘사
+2|n|reproduction|번식, 복제
+2|n|requirement|필요조건, 요건
+2|n|resistance|저항(력)
+2|n|restriction|제한, 규제
+2|n|scholarship|장학금, 학문
+2|n|sculpture|조각(품)
+2|n|sensation|감각, 느낌
+2|n|sequence|순서, 연속
+2|n|shortage|부족
+2|n|significance|중요성, 의미
+2|n|simplicity|단순함, 간단함
+2|n|slope|경사(면), 비탈
+2|n|sorrow|슬픔
+2|n|source|원천, 출처
+2|n|spectator|관중
+2|n|stability|안정(성)
+2|n|status|지위, 상태
+2|n|stimulus|자극
+2|n|substance|물질
+2|n|supply|공급
+2|n|symptom|증상, 징후
+2|n|tactic|전술, 작전
+2|n|tendency|경향, 성향
+2|n|tension|긴장, 갈등
+2|n|territory|영토, 영역
+2|n|tolerance|관용, 내성
+2|n|trace|흔적, 자취
+2|n|tragedy|비극
+2|n|trait|특성, 특징
+2|n|transaction|거래, 매매
+2|n|translation|번역
+2|n|transport|수송, 교통수단
+2|n|transportation|교통, 수송
+2|n|uncertainty|불확실성
+2|n|unity|통일(성), 통합
+2|n|variation|변화, 변형
+2|n|violation|위반, 침해
+2|n|weakness|약점
+2|a|abstract|추상적인
+2|a|abundant|풍부한
+2|a|acceptable|받아들일 수 있는
+2|a|accessible|접근하기 쉬운
+2|a|accidental|우연한
+2|a|accurate|정확한
+2|a|additional|추가적인
+2|a|aggressive|공격적인
+2|a|agricultural|농업의
+2|a|ambitious|야심 있는
+2|a|apparent|분명한, 겉보기의
+2|a|artistic|예술적인
+2|a|automatic|자동의
+2|a|beneficial|유익한
+2|a|biological|생물학적인
+2|a|bitter|쓴, 쓰라린
+2|a|casual|격식을 차리지 않는
+2|a|cautious|조심스러운, 신중한
+2|a|chemical|화학의, 화학적인
+2|a|circular|원형의, 순환하는
+2|a|coastal|해안의
+2|a|collective|집단의, 공동의
+2|a|commercial|상업의, 상업적인
+2|a|comparable|비교할 만한
+2|a|competitive|경쟁적인, 경쟁력 있는
+2|a|concrete|구체적인
+2|a|conscious|의식하는, 의식적인
+2|a|considerable|상당한, 많은
+2|a|consistent|일관된
+2|a|constant|끊임없는, 일정한
+2|a|contemporary|현대의, 동시대의
+2|a|continuous|지속적인, 계속되는
+2|a|contrary|반대의
+2|a|conventional|관습적인, 전통적인
+2|a|cooperative|협력적인
+2|a|critical|비판적인, 매우 중요한
+2|a|crucial|매우 중요한, 결정적인
+2|a|delicate|섬세한, 연약한
+2|a|desirable|바람직한
+2|a|desperate|절박한, 필사적인
+2|a|destructive|파괴적인
+2|a|distinct|뚜렷한, 별개의
+2|a|diverse|다양한
+2|a|domestic|국내의, 가정의
+2|a|dominant|지배적인, 우세한
+2|a|dramatic|극적인
+2|a|dynamic|역동적인
+2|a|eager|열망하는, 간절한
+2|a|ecological|생태학적인, 생태계의
+2|a|economic|경제의
+2|a|efficient|효율적인
+2|a|emotional|감정의, 감정적인
+2|a|endless|끝없는
+2|a|enormous|막대한, 거대한
+2|a|entire|전체의
+2|a|envious|부러워하는
+2|a|environmental|환경의
+2|a|equivalent|동등한, 상응하는
+2|a|eternal|영원한
+2|a|ethical|윤리적인
+2|a|excessive|지나친, 과도한
+2|a|experimental|실험의, 실험적인
+2|a|external|외부의
+2|a|extraordinary|비범한, 놀라운
+2|a|faithful|충실한
+2|a|favorable|호의적인, 유리한
+2|a|financial|재정의, 금융의
+2|a|fundamental|근본적인, 기본적인
+2|a|genetic|유전(학)의
+2|a|genuine|진짜의, 진정한
+2|a|ideal|이상적인
+2|a|identical|동일한, 똑같은
+2|a|immature|미성숙한
+2|a|incredible|믿을 수 없는, 놀라운
+2|a|indifferent|무관심한
+2|a|industrial|산업의
+2|a|inevitable|피할 수 없는, 필연적인
+2|a|influential|영향력 있는
+2|a|initial|처음의, 초기의
+2|a|innovative|혁신적인
+2|a|insufficient|불충분한
+2|a|intellectual|지적인
+2|a|intense|강렬한, 극심한
+2|a|internal|내부의
+2|a|invisible|보이지 않는
+2|a|irrelevant|관련 없는
+2|a|logical|논리적인
+2|a|mature|성숙한
+2|a|meaningful|의미 있는
+2|a|mechanical|기계의, 기계적인
+2|a|minimal|최소한의
+2|a|moderate|적당한, 중간의
+2|a|moral|도덕의, 도덕적인
+2|a|multiple|다수의, 여러
+2|a|native|토착의, 원산의
+2|a|neutral|중립적인
+2|a|numerous|수많은
+2|a|obvious|명백한, 분명한
+2|a|odd|이상한, 홀수의
+2|a|optimistic|낙관적인
+2|a|organic|유기체의, 유기농의
+2|a|outstanding|뛰어난, 두드러진
+2|a|overwhelming|압도적인
+2|a|passionate|열정적인
+2|a|permanent|영구적인
+2|a|potential|잠재적인
+2|a|practical|실용적인, 현실적인
+2|a|precise|정밀한, 정확한
+2|a|predictable|예측할 수 있는
+2|a|primary|주요한, 1차적인
+2|a|prior|사전의, 이전의
+2|a|productive|생산적인
+2|a|profitable|수익성이 있는
+2|a|protective|보호하는
+2|a|psychological|심리적인, 심리학의
+2|a|rational|이성적인, 합리적인
+2|a|reasonable|합리적인, 타당한
+2|a|relative|상대적인
+2|a|relevant|관련 있는
+2|a|reliable|믿을 만한
+2|a|remarkable|놀랄 만한, 주목할 만한
+2|a|remote|외딴, 먼
+2|a|repetitive|반복적인
+2|a|resistant|저항력 있는, 저항하는
+2|a|respective|각각의, 각자의
+2|a|rural|시골의
+2|a|selective|선택적인
+2|a|sensible|분별 있는, 합리적인
+2|a|sensory|감각의
+2|a|severe|심각한, 혹독한
+2|a|significant|중요한, 상당한
+2|a|sincere|진심 어린, 진실한
+2|a|skilled|숙련된
+2|a|spatial|공간의, 공간적인
+2|a|spiritual|정신적인, 영적인
+2|a|steady|꾸준한, 안정된
+2|a|steep|가파른
+2|a|structural|구조적인
+2|a|subjective|주관적인
+2|a|substantial|상당한
+2|a|sufficient|충분한
+2|a|superior|우수한, 우월한
+2|a|sustainable|지속 가능한
+2|a|symbolic|상징적인
+2|a|theoretical|이론적인
+2|a|thorough|철저한
+2|a|trivial|사소한, 하찮은
+2|a|ultimate|궁극적인, 최종의
+2|a|uncertain|불확실한
+2|a|unexpected|예상치 못한
+2|a|unfamiliar|낯선, 익숙하지 않은
+2|a|universal|보편적인
+2|a|unlikely|있을 것 같지 않은
+2|a|unnecessary|불필요한
+2|a|vague|모호한, 막연한
+2|a|vast|광대한, 방대한
+2|a|verbal|언어의, 말의
+2|a|virtual|가상의, 사실상의
+2|a|vital|필수적인, 생명의
+2|a|vivid|생생한
+2|a|voluntary|자발적인
+2|a|vulnerable|취약한
+2|a|widespread|널리 퍼진
+2|a|willing|기꺼이 하는
+2|a|worthwhile|가치 있는, 보람 있는
+2|ad|accidentally|우연히, 뜻하지 않게
+2|ad|accurately|정확하게
+2|ad|actively|적극적으로, 활발히
+2|ad|additionally|게다가, 추가로
+2|ad|approximately|대략, 거의
+2|ad|automatically|자동적으로
+2|ad|closely|밀접하게, 면밀히
+2|ad|commonly|흔히, 보통
+2|ad|consciously|의식적으로
+2|ad|consequently|결과적으로, 따라서
+2|ad|considerably|상당히
+2|ad|consistently|일관되게, 한결같이
+2|ad|deeply|깊이, 몹시
+2|ad|desperately|필사적으로, 절실히
+2|ad|dramatically|극적으로, 급격히
+2|ad|effectively|효과적으로
+2|ad|efficiently|효율적으로
+2|ad|entirely|전적으로, 완전히
+2|ad|equally|똑같이, 동등하게
+2|ad|essentially|본질적으로
+2|ad|firmly|단단히, 확고하게
+2|ad|fortunately|다행히
+2|ad|furthermore|더욱이, 게다가
+2|ad|hence|그러므로, 이런 이유로
+2|ad|increasingly|점점 더
+2|ad|independently|독립적으로
+2|ad|indirectly|간접적으로
+2|ad|inevitably|필연적으로, 불가피하게
+2|ad|initially|처음에
+2|ad|largely|주로, 대체로
+2|ad|likewise|마찬가지로
+2|ad|literally|말 그대로
+2|ad|merely|단지, 그저
+2|ad|moreover|게다가, 더욱이
+2|ad|necessarily|반드시, 필연적으로
+2|ad|nevertheless|그럼에도 불구하고
+2|ad|occasionally|가끔, 때때로
+2|ad|precisely|정확히, 바로
+2|ad|previously|이전에
+2|ad|primarily|주로
+2|ad|purely|순전히, 오로지
+2|ad|readily|쉽게, 기꺼이
+2|ad|relatively|상대적으로, 비교적
+2|ad|repeatedly|반복해서, 되풀이하여
+2|ad|respectively|각각, 각자
+2|ad|roughly|대략, 거칠게
+2|ad|seemingly|겉보기에는
+2|ad|seldom|좀처럼 ~않는
+2|ad|significantly|상당히, 의미심장하게
+2|ad|similarly|비슷하게, 유사하게
+2|ad|simultaneously|동시에
+2|ad|sincerely|진심으로
+2|ad|solely|오로지, 단독으로
+2|ad|steadily|꾸준히
+2|ad|strictly|엄격하게
+2|ad|subsequently|그 후에, 이어서
+2|ad|successfully|성공적으로
+2|ad|surprisingly|놀랍게도
+2|ad|temporarily|일시적으로, 임시로
+2|ad|thereby|그렇게 함으로써
+2|ad|typically|일반적으로, 전형적으로
+2|ad|ultimately|궁극적으로, 결국
+2|ad|unexpectedly|뜻밖에, 예상외로
+2|ad|universally|보편적으로
+2|ad|visually|시각적으로
+2|ad|willingly|기꺼이
+3|v|accelerate|가속하다
+3|v|accommodate|수용하다
+3|v|accumulate|축적하다
+3|v|advocate|옹호하다, 지지하다
+3|v|allocate|할당하다
+3|v|ascribe|~의 탓으로 돌리다
+3|v|aspire|열망하다
+3|v|assert|주장하다, 단언하다
+3|v|attribute|~의 덕분(탓)으로 여기다
+3|v|coexist|공존하다
+3|v|coincide|동시에 일어나다, 일치하다
+3|v|compensate|보상하다, 보충하다
+3|v|complement|보완하다
+3|v|compromise|타협하다, 손상시키다
+3|v|conceive|생각해 내다, 상상하다
+3|v|condense|응축하다, 압축하다
+3|v|confine|제한하다, 가두다
+3|v|conform|따르다, 순응하다
+3|v|conserve|보존하다, 아끼다
+3|v|consolidate|공고히 하다, 통합하다
+3|v|constitute|구성하다, ~이 되다
+3|v|constrain|제약하다
+3|v|contaminate|오염시키다
+3|v|contradict|모순되다, 반박하다
+3|v|correspond|일치하다, 상응하다
+3|v|counteract|대응하다, 상쇄하다
+3|v|depict|묘사하다, 그리다
+3|v|deplete|고갈시키다
+3|v|derive|유래하다, 이끌어 내다
+3|v|designate|지정하다
+3|v|deviate|벗어나다, 일탈하다
+3|v|devise|고안하다
+3|v|diminish|줄어들다, 약해지다
+3|v|disapprove|못마땅해하다
+3|v|discard|버리다, 폐기하다
+3|v|discharge|방출하다
+3|v|disclose|밝히다, 폭로하다
+3|v|dismiss|묵살하다, 일축하다
+3|v|disperse|흩어지다, 분산시키다
+3|v|dispose|처리하다, 처분하다
+3|v|distort|왜곡하다
+3|v|diversify|다양화하다
+3|v|divert|(다른 데로) 돌리다
+3|v|embody|구현하다, 상징하다
+3|v|emulate|모방하다, 본받다
+3|v|enact|제정하다, 실행하다
+3|v|encompass|포함하다, 아우르다
+3|v|endanger|위험에 빠뜨리다
+3|v|endow|부여하다
+3|v|enforce|집행하다, 시행하다
+3|v|enlighten|이해시키다, 계몽하다
+3|v|enrich|풍요롭게 하다
+3|v|entail|수반하다
+3|v|envision|마음속에 그리다
+3|v|exaggerate|과장하다
+3|v|excavate|발굴하다, 파내다
+3|v|exclaim|외치다
+3|v|exploit|이용하다, 착취하다
+3|v|facilitate|용이하게 하다, 촉진하다
+3|v|fluctuate|변동하다, 오르내리다
+3|v|foster|조성하다, 촉진하다
+3|v|generalize|일반화하다
+3|v|govern|통치하다, 지배하다
+3|v|harmonize|조화를 이루다
+3|v|humiliate|굴욕감을 주다
+3|v|immerse|몰두하게 하다, 담그다
+3|v|impose|부과하다, 강요하다
+3|v|improvise|즉흥적으로 하다
+3|v|incorporate|통합하다, 포함시키다
+3|v|infer|추론하다
+3|v|infringe|침해하다
+3|v|inhabit|거주하다, 서식하다
+3|v|integrate|통합하다
+3|v|intensify|심해지다, 강화하다
+3|v|internalize|내면화하다
+3|v|intimidate|위협하다, 겁을 주다
+3|v|invade|침입하다, 침략하다
+3|v|leverage|(자원 등을) 활용하다
+3|v|liberate|해방시키다
+3|v|magnify|확대하다
+3|v|mediate|중재하다, 매개하다
+3|v|mimic|흉내 내다
+3|v|mislead|오해하게 하다, 오도하다
+3|v|mobilize|동원하다
+3|v|necessitate|필요하게 만들다
+3|v|obscure|모호하게 하다, 가리다
+3|v|originate|비롯되다, 유래하다
+3|v|outperform|능가하다
+3|v|outrage|격분하게 하다
+3|v|overlap|겹치다, 중복되다
+3|v|oversee|감독하다
+3|v|overstate|과장해서 말하다
+3|v|persist|지속되다, 고집하다
+3|v|pose|(문제를) 제기하다
+3|v|predominate|우세하다, 지배적이다
+3|v|prescribe|처방하다, 규정하다
+3|v|presuppose|전제로 하다
+3|v|prevail|만연하다, 우세하다
+3|v|prioritize|우선순위를 정하다
+3|v|prolong|연장하다, 길게 하다
+3|v|propagate|번식시키다, 전파하다
+3|v|prosper|번영하다, 번창하다
+3|v|provoke|유발하다, 자극하다
+3|v|reassure|안심시키다
+3|v|reconcile|조화시키다, 화해시키다
+3|v|refine|개선하다, 정제하다
+3|v|reinforce|강화하다
+3|v|render|(어떤 상태로) 만들다
+3|v|replicate|복제하다, 모사하다
+3|v|resonate|울려 퍼지다, 공감을 일으키다
+3|v|revolve|회전하다, (중심으로) 돌다
+3|v|suppress|억누르다, 진압하다
+3|v|sustain|지속시키다, 떠받치다
+3|v|thrive|번창하다, 잘 자라다
+3|v|transcend|초월하다
+3|v|transcribe|옮겨 적다, 전사하다
+3|v|uncover|밝혀내다, 폭로하다
+3|v|underestimate|과소평가하다
+3|v|underlie|~의 기초가 되다
+3|v|validate|입증하다, 승인하다
+3|v|venture|과감히 나아가다, 모험하다
+3|v|vibrate|진동하다
+3|v|visualize|시각화하다, 마음속에 그리다
+3|n|absorption|흡수, 몰두
+3|n|abundance|풍부(함)
+3|n|accumulation|축적, 누적
+3|n|accusation|비난, 고발
+3|n|acknowledgement|인정, 감사의 표시
+3|n|acquaintance|아는 사람, 지인
+3|n|admiration|감탄, 존경
+3|n|afterlife|사후 세계, 내세
+3|n|ambiguity|모호함
+3|n|analogy|비유, 유추
+3|n|anatomy|해부학
+3|n|anecdote|일화
+3|n|anthropologist|인류학자
+3|n|anticipation|기대, 예상
+3|n|appetite|식욕, 욕구
+3|n|appliance|(가정용) 기기
+3|n|approximation|근사치
+3|n|archaeology|고고학
+3|n|artifact|인공물, 유물
+3|n|aspiration|열망, 포부
+3|n|astronomy|천문학
+3|n|attainment|달성, 성취
+3|n|autonomy|자율(성), 자치
+3|n|beneficiary|수혜자
+3|n|benevolence|자비심, 선의
+3|n|biodiversity|생물 다양성
+3|n|capitalism|자본주의
+3|n|catastrophe|대참사, 재앙
+3|n|coercion|강압, 강제
+3|n|coexistence|공존
+3|n|commodity|상품, 물자
+3|n|commute|통근, 통학
+3|n|compensation|보상(금)
+3|n|compliment|칭찬, 찬사
+3|n|conception|개념, 구상
+3|n|configuration|배치, 구성
+3|n|conformity|순응, 일치
+3|n|confrontation|대립, 직면
+3|n|consensus|합의, 의견 일치
+3|n|consent|동의, 승낙
+3|n|constraint|제약, 제한
+3|n|contagion|전염, 감염
+3|n|contaminant|오염 물질
+3|n|contamination|오염
+3|n|contingency|만일의 사태, 우발적 상황
+3|n|correlation|상관관계
+3|n|counterpart|상응하는 사람(것)
+3|n|craftsmanship|장인의 솜씨
+3|n|criterion|기준, 척도
+3|n|critic|비평가, 평론가
+3|n|decay|부패, 쇠퇴
+3|n|deficiency|결핍, 결함
+3|n|deficit|부족, 적자
+3|n|deforestation|삼림 벌채
+3|n|degradation|저하, 악화
+3|n|delegation|위임, 대표단
+3|n|density|밀도
+3|n|dependence|의존
+3|n|depiction|묘사
+3|n|deregulation|규제 완화
+3|n|descendant|후손, 자손
+3|n|discipline|학문 분야, 규율
+3|n|discourse|담론, 담화
+3|n|disposition|성향, 기질
+3|n|dominance|우세, 지배
+3|n|drawback|결점, 문제점
+3|n|embodiment|구현, 화신
+3|n|endeavor|노력, 시도
+3|n|enterprise|기업, 사업
+3|n|entitlement|자격, 권리
+3|n|entity|실체, 독립체
+3|n|entrepreneur|기업가, 사업가
+3|n|erosion|침식, 부식
+3|n|exploitation|착취, 이용
+3|n|extraction|추출
+3|n|fallacy|오류, 잘못된 생각
+3|n|familiarity|친숙함, 익숙함
+3|n|fascination|매료, 매혹
+3|n|fertilizer|비료
+3|n|fidelity|충실(도)
+3|n|fragmentation|단편화, 분열
+3|n|generalization|일반화
+3|n|governance|통치, 관리
+3|n|guideline|지침
+3|n|hallmark|(전형적인) 특징
+3|n|hardship|고난, 역경
+3|n|hazard|위험 (요소)
+3|n|heir|상속인, 후계자
+3|n|heritage|유산
+3|n|illusion|환상, 착각
+3|n|imbalance|불균형
+3|n|imitation|모방, 모조품
+3|n|implication|함축, 영향
+3|n|incentive|장려책, 유인
+3|n|infant|유아, 아기
+3|n|infinity|무한(성)
+3|n|ingenuity|독창성, 재간
+3|n|inquiry|탐구, 문의
+3|n|intimacy|친밀함
+3|n|intuition|직관(력)
+3|n|invasion|침략, 침입
+3|n|irrigation|관개, 물 대기
+3|n|landfill|(쓰레기) 매립지
+3|n|legislation|법률 (제정)
+3|n|liberation|해방
+3|n|linguist|언어학자
+3|n|literacy|읽고 쓰는 능력
+3|n|livestock|가축
+3|n|magnitude|규모, 크기
+3|n|metabolism|신진대사
+3|n|metaphor|은유
+3|n|misconception|오해, 잘못된 통념
+3|n|mitigation|완화, 경감
+3|n|molecule|분자
+3|n|monopoly|독점(권)
+3|n|monument|기념비, 기념물
+3|n|motive|동기
+3|n|mutation|돌연변이
+3|n|neuron|신경 세포
+3|n|neuroscience|신경 과학
+3|n|niche|틈새, 적합한 자리
+3|n|nurture|양육, 육성
+3|n|nutrition|영양 (섭취)
+3|n|objectivity|객관성
+3|n|obsession|집착, 강박
+3|n|offspring|자손, 새끼
+3|n|orientation|방향, 지향
+3|n|paradox|역설
+3|n|patent|특허(권)
+3|n|peasant|소작농
+3|n|persuasion|설득
+3|n|phobia|공포증
+3|n|physiology|생리학, 생리 기능
+3|n|pinnacle|정점, 절정
+3|n|pollen|꽃가루
+3|n|practitioner|(전문직) 종사자
+3|n|precedent|선례, 전례
+3|n|preconception|선입견
+3|n|preoccupation|집착, 심취
+3|n|primate|영장류
+3|n|probability|확률, 개연성
+3|n|proliferation|확산, 급증
+3|n|propaganda|(정치적) 선전
+3|n|protagonist|주인공
+3|n|rationale|이유, 근거
+3|n|recipient|받는 사람, 수령인
+3|n|reliance|의존, 의지
+3|n|reluctance|꺼림, 마지못해함
+3|n|renewal|갱신, 재개
+3|n|repercussion|(좋지 않은) 영향, 파장
+3|n|repetition|반복
+3|n|restraint|제지, 자제
+3|n|revenue|수익, 세입
+3|n|sanction|제재, 승인
+3|n|secrecy|비밀 유지
+3|n|segment|부분, 조각
+3|n|segregation|분리, 차별
+3|n|sensibility|감성, 감수성
+3|n|skeleton|골격, 뼈대
+3|n|sociology|사회학
+3|n|sophistication|정교함, 세련됨
+3|n|speculation|추측, 투기
+3|n|sphere|영역, 구체
+3|n|stakeholder|이해관계자
+3|n|staple|주식, 주요 산물
+3|n|subjectivity|주관성
+3|n|subsidy|보조금
+3|n|subsistence|생계, 최저 생활
+3|n|surplus|잉여, 흑자
+3|n|sustainability|지속 가능성
+3|n|toxicity|독성
+3|n|toxin|독소
+3|n|trajectory|궤적, 궤도
+3|n|turnover|이직률, 매출액
+3|n|utilization|활용, 이용
+3|n|variability|가변성, 변동성
+3|n|verification|검증, 확인
+3|n|viewpoint|관점, 시각
+3|n|worldview|세계관
+3|a|adaptive|적응하는, 적응할 수 있는
+3|a|adverse|부정적인, 불리한
+3|a|altruistic|이타적인
+3|a|analytic|분석적인
+3|a|antagonistic|적대적인
+3|a|antithetical|정반대의
+3|a|apologetic|미안해하는
+3|a|attentive|주의를 기울이는
+3|a|authoritative|권위 있는
+3|a|autocratic|독재적인
+3|a|behavioral|행동의
+3|a|biased|편향된
+3|a|bilateral|쌍방의, 양측의
+3|a|causal|인과 관계의
+3|a|centralized|중앙 집권화된
+3|a|coercive|강압적인
+3|a|cognitive|인지의, 인식의
+3|a|collaborative|공동의, 협업의
+3|a|communal|공동의, 공동체의
+3|a|competent|유능한, 능숙한
+3|a|composite|합성의, 복합의
+3|a|comprehensive|포괄적인, 종합적인
+3|a|concise|간결한
+3|a|conducive|도움이 되는
+3|a|conflicting|상충하는
+3|a|congested|혼잡한, 막힌
+3|a|constitutional|헌법의
+3|a|constructive|건설적인
+3|a|contentious|논쟁을 일으키는
+3|a|contingent|~에 달려 있는
+3|a|contradictory|모순되는
+3|a|crude|조잡한, 대략적인
+3|a|cumulative|누적되는
+3|a|decorative|장식용의
+3|a|defensive|방어적인
+3|a|definitive|확정적인, 최종적인
+3|a|deliberate|의도적인, 신중한
+3|a|developmental|발달의
+3|a|disastrous|처참한, 재앙의
+3|a|discrete|별개의, 분리된
+3|a|disparate|이질적인, 서로 전혀 다른
+3|a|disposable|일회용의
+3|a|dissimilar|같지 않은, 다른
+3|a|divisive|분열을 초래하는
+3|a|doubtful|의심스러운
+3|a|elaborate|정교한
+3|a|empirical|경험적인, 실증적인
+3|a|enduring|오래가는, 지속되는
+3|a|evolutionary|진화의
+3|a|exotic|이국적인
+3|a|explicit|명시적인, 분명한
+3|a|exploratory|탐구의, 탐사의
+3|a|finite|유한한
+3|a|fruitful|생산적인, 결실 있는
+3|a|functional|기능적인
+3|a|habitable|거주할 수 있는
+3|a|harsh|가혹한, 혹독한
+3|a|homogeneous|동질적인
+3|a|humid|습한
+3|a|imaginative|상상력이 풍부한
+3|a|impoverished|빈곤한
+3|a|inaccurate|부정확한
+3|a|inadequate|불충분한, 부적절한
+3|a|incidental|부수적인
+3|a|incomplete|불완전한
+3|a|inconceivable|상상도 할 수 없는
+3|a|indefinite|무기한의, 불명확한
+3|a|indigenous|토착의
+3|a|inefficient|비효율적인
+3|a|inert|비활성의, 움직이지 않는
+3|a|inferior|열등한
+3|a|infinite|무한한
+3|a|inherent|내재하는, 고유의
+3|a|innate|타고난, 선천적인
+3|a|inorganic|무기물의
+3|a|inseparable|불가분의, 떼어 놓을 수 없는
+3|a|instructional|교육용의
+3|a|intelligible|이해할 수 있는
+3|a|intensive|집중적인
+3|a|interdisciplinary|학제 간의
+3|a|interpersonal|대인 관계의
+3|a|interrelated|서로 밀접하게 연관된
+3|a|involuntary|본의 아닌, 무의식적인
+3|a|irregular|불규칙한
+3|a|irresistible|거부할 수 없는
+3|a|linear|선형의, 직선의
+3|a|linguistic|언어(학)의
+3|a|literal|문자 그대로의
+3|a|lucrative|수익성이 좋은
+3|a|malleable|변하기 쉬운, 잘 휘는
+3|a|misguided|잘못 판단한
+3|a|momentous|중대한
+3|a|monumental|기념비적인, 엄청난
+3|a|mundane|일상적인, 재미없는
+3|a|municipal|지방 자치(제)의
+3|a|neural|신경의
+3|a|noticeable|눈에 띄는, 뚜렷한
+3|a|nutritious|영양가가 높은
+3|a|observable|관찰할 수 있는
+3|a|optimal|최적의
+3|a|outdated|구식의, 시대에 뒤진
+3|a|paradoxical|역설적인
+3|a|paramount|가장 중요한
+3|a|perceptual|지각의
+3|a|periodic|주기적인
+3|a|persuasive|설득력 있는
+3|a|plausible|그럴듯한
+3|a|potent|강력한, 효능 있는
+3|a|predominant|우세한, 두드러진
+3|a|prehistoric|선사 시대의
+3|a|primitive|원시의, 원시적인
+3|a|privileged|특권을 가진
+3|a|problematic|문제가 있는
+3|a|prominent|두드러진, 저명한
+3|a|prone|~하기 쉬운
+3|a|prospective|장래의, 유망한
+3|a|quantitative|양적인
+3|a|receptive|수용적인
+3|a|renewable|재생 가능한
+3|a|renowned|유명한, 명성 있는
+3|a|salient|가장 두드러진, 핵심적인
+3|a|scholarly|학문적인
+3|a|simultaneous|동시의
+3|a|straightforward|간단한, 솔직한
+3|a|subservient|종속적인, 부차적인
+3|a|superficial|피상적인
+3|a|synthetic|합성의, 인조의
+3|a|temporal|시간의, 일시적인
+3|a|transparent|투명한
+3|a|undesirable|바람직하지 않은
+3|a|unintended|의도하지 않은
+3|a|unstable|불안정한
+3|a|unsustainable|지속 불가능한
+3|a|utilitarian|실용적인
+3|ad|admittedly|인정하건대
+3|ad|alternately|번갈아, 교대로
+3|ad|arguably|주장하건대, 거의 틀림없이
+3|ad|conversely|반대로, 역으로
+3|ad|enormously|엄청나게
+3|ad|exceptionally|유난히, 특별히
+3|ad|explicitly|명시적으로, 분명하게
+3|ad|fundamentally|근본적으로
+3|ad|genetically|유전적으로
+3|ad|intentionally|의도적으로, 고의로
+3|ad|intuitively|직관적으로
+3|ad|invariably|예외 없이, 언제나
+3|ad|involuntarily|자신도 모르게
+3|ad|ironically|아이러니하게도
+3|ad|mutually|서로, 상호 간에
+3|ad|notably|특히, 현저히
+3|ad|objectively|객관적으로
+3|ad|passively|수동적으로
+3|ad|persistently|끈질기게
+3|ad|predominantly|대부분, 대개
+3|ad|preferably|되도록이면, 가급적
+3|ad|presumably|아마, 짐작건대
+3|ad|profoundly|깊이, 심오하게
+3|ad|radically|근본적으로, 급진적으로
+3|ad|rationally|이성적으로, 합리적으로
+3|ad|reluctantly|마지못해
+3|ad|selectively|선별적으로
+3|ad|sharply|급격하게, 날카롭게
+3|ad|sparingly|아껴서, 조금만
+3|ad|strategically|전략적으로
+3|ad|subconsciously|잠재의식적으로
+3|ad|substantially|상당히, 실질적으로
+3|ad|tremendously|엄청나게
+3|ad|uneasily|불안하게
+`;
+/* ===== 뜻이 비슷해서 한 문제의 보기에 함께 나오면 안 되는 단어 묶음 ===== */
+const SIMILAR = `
+obtain receive acquire earn purchase accept
+require seek urge impose
+rely depend
+reduce decrease diminish decline weaken relieve fade disappear deplete
+increase expand extend enlarge boost enhance improve strengthen reinforce intensify broaden magnify develop promote foster facilitate refine accelerate enrich prolong diversify
+determine conclude resolve settle judge solve
+announce inform express argue assert explain describe declare reveal convey communicate propose suggest recommend advise exclaim yell scream whisper emphasize discuss complain persuade advocate
+observe examine investigate explore survey detect stare glance discover measure consult seek uncover excavate
+select prefer adopt assign designate prioritize
+create produce develop invent generate construct compose devise conceive establish organize arrange constitute render improvise
+alter modify convert transform adapt adjust vary replace transfer divert translate improve refine
+occur arise emerge originate derive exist
+reveal expose disclose uncover represent indicate imply illustrate demonstrate exhibit prove depict express describe validate discover embody
+participate engage involve
+include contain involve encompass incorporate entail constitute consist embody integrate
+prevent avoid interrupt interfere disturb forbid restrict discourage suppress isolate confine constrain counteract
+expect anticipate predict assume estimate infer imagine envision visualize conceive presuppose consider regard
+realize recognize perceive interpret grasp appreciate acknowledge admit identify distinguish detect discover classify
+remind recall memorize recognize
+maintain retain preserve conserve sustain protect defend restore recover endure persist prolong survive ensure recycle
+provide donate contribute distribute deliver endow devote lend allocate assign transmit transfer spread
+eliminate remove destroy discard abandon dispose violate infringe collapse deplete exclude wipe cancel
+combine connect attach bind associate relate integrate consolidate insert assemble incorporate correspond harmonize reconcile
+gather collect assemble accumulate condense consolidate
+employ utilize exploit consume operate handle manage manipulate treat hire leverage mobilize conduct
+struggle compete overcome cope endure suffer undergo confront encounter
+refuse reject deny oppose resist dismiss disapprove contradict exclude neglect ignore overlook decline abandon
+accept admit acknowledge embrace permit recognize accommodate appreciate conform
+assess evaluate estimate measure calculate weigh analyze judge examine consider regard compare
+assist cooperate collaborate advocate encourage contribute
+dominate govern regulate manipulate oversee manage handle operate direct enforce mediate
+imitate mimic emulate replicate transcribe
+thrive prosper evolve prevail predominate outperform exceed succeed achieve accomplish
+impose urge enforce prescribe necessitate
+transfer transport transmit convey deliver navigate wander proceed disperse divert
+exaggerate overstate mislead distort obscure confuse
+hide conceal bury obscure
+inspire motivate encourage provoke impress enlighten entertain
+exist inhabit survive settle belong coexist
+threaten intimidate endanger invade infringe
+respond react correspond counteract
+explain clarify illustrate interpret define demonstrate simplify enlighten
+educate advise inform enlighten
+guarantee ensure
+blame criticize punish humiliate outrage dismiss
+spread disperse propagate distribute
+spill pour
+grab grasp capture possess occupy obtain
+attribute ascribe associate derive
+compensate complement donate reward counteract
+defend protect
+celebrate congratulate cheer greet admire
+negotiate mediate compromise discuss reconcile persuade
+violate infringe
+achieve accomplish succeed conduct
+coincide correspond overlap conform coexist
+revolve vibrate resonate fluctuate shake
+climb exceed
+commit devote conduct engage
+deviate wander divert differ vary
+contaminate obscure
+reassure relieve relax
+aspire intend seek pursue expect
+surround encompass confine
+generalize simplify infer
+organize arrange classify
+postpone delay cancel retire
+launch emerge
+publish transcribe broadcast
+invade occupy
+divide isolate distinguish exclude
+prescribe treat repair recover
+purchase invest consume
+advantage benefit profit strength reward prize asset revenue value surplus incentive compensation
+argument debate conflict controversy confrontation competition objection conversation
+disaster crisis emergency accident catastrophe tragedy misfortune incident hardship danger risk threat injury victim hazard contingency
+skill ability talent capacity expertise knowledge function intelligence craftsmanship ingenuity
+concept notion theory hypothesis principle conception belief opinion philosophy logic assumption paradox
+effect influence impact consequence outcome repercussion implication success
+attention concern
+trend tendency variation orientation
+reason factor motive rationale motivation purpose intention objective source origin foundation
+disease illness injury symptom contagion phobia
+anxiety fear concern tension phobia confusion frustration sorrow guilt doubt
+emotion sensation perception passion impression sensibility impulse stimulus reaction
+pleasure comfort laughter entertainment leisure relaxation passion vacation
+growth progress improvement evolution expansion innovation breakthrough success achievement revolution proliferation
+opportunity possibility likelihood prospect probability
+amount quantity proportion frequency extent weight height depth distance magnitude density output capacity duration
+citizen resident population society nation village
+customer consumer audience spectator
+employee candidate participant competitor practitioner entrepreneur expert stakeholder volunteer
+method strategy tactic procedure process approach manner mechanism solution framework
+equipment tool device instrument appliance component
+environment situation condition circumstance background atmosphere climate scene landscape status
+region territory domain boundary habitat sphere niche
+belief opinion perspective attitude assumption viewpoint worldview trust religion perception awareness
+reaction response
+experiment exploration survey observation analysis assessment evaluation inquiry measurement verification attempt endeavor speculation
+peace safety protection shelter justice equality stability silence
+freedom liberation autonomy
+regulation norm restriction limitation constraint convention legislation guideline criterion restraint principle requirement tradition sanction coercion
+task duty responsibility burden profession commitment
+contract consensus consent transaction permission acceptance conformity compliment
+trait personality hallmark aspect dimension disposition identity attitude sensibility
+structure framework formation construction configuration foundation architecture skeleton
+resource material substance element ingredient nutrient nutrition component fuel particle molecule
+bias preconception misconception fallacy illusion mistake paradox accusation
+identity consciousness awareness personality
+existence presence entity organism creature
+product output commodity invention staple
+expense budget investment donation subsidy asset debt revenue transaction wealth
+acquisition possession achievement attainment success
+desire ambition impulse instinct aspiration appetite expectation anticipation motivation passion obsession
+acceptance admission acknowledgement
+comprehension perception insight intelligence wisdom knowledge interpretation judgment intuition awareness imagination
+wealth abundance surplus resource treasure asset
+lack shortage deficiency deficit poverty weakness drawback loss imbalance
+barrier obstacle limitation restriction boundary drawback
+collaboration interaction relationship association bond engagement involvement coexistence intimacy familiarity friendship acquaintance
+combination integration unity collaboration association consensus
+difference distinction diversity variation variability contrast comparison alternative
+similarity analogy comparison metaphor
+representation expression depiction portrait sculpture symbol metaphor imitation embodiment translation
+predator prey species organism creature wildlife livestock primate gene
+accuracy precision reliability certainty objectivity fidelity stability
+requirement necessity demand
+reduction mitigation relaxation decay erosion degradation loss deregulation
+era generation century decade duration
+imagination creativity ingenuity inspiration innovation
+absorption accumulation
+exploitation utilization consumption application
+infant offspring descendant heir childhood
+artifact heritage monument fossil treasure
+segment fragmentation segregation distinction distribution
+obsession preoccupation fascination
+contamination contaminant toxin toxicity emission
+enterprise venture corporation institution association manufacturer industry
+admiration compliment respect reputation
+dominance monopoly governance management authority autonomy
+reliance dependence trust
+benevolence charity donation contribution
+evidence verification
+habitat ecosystem environment
+fiction mythology literature poetry anecdote
+reputation status authority
+courage confidence patience effort passion commitment
+propaganda advertisement publication persuasion
+discourse conversation debate argument
+trace fossil evidence
+transport transportation traffic vehicle commute
+protection conservation maintenance
+recipient beneficiary heir victim
+sequence procedure process
+sophistication craftsmanship precision
+patent monopoly entitlement
+origin source
+extraction acquisition
+renewal reproduction repetition
+flexibility adaptation variability
+tolerance patience acceptance
+detail element
+colleague competitor participant acquaintance counterpart
+essential necessary significant crucial critical vital fundamental primary paramount precious valuable salient momentous
+huge enormous vast considerable substantial numerous multiple abundant sufficient infinite endless broad monumental extreme excessive
+various diverse multiple numerous complex
+common ordinary normal typical popular widespread universal traditional conventional mundane regular familiar daily
+unusual unique odd rare extraordinary remarkable outstanding specific distinct incredible exotic unfamiliar unexpected inconceivable foreign
+afraid anxious nervous scared jealous embarrassed ashamed desperate
+pleasant delighted satisfied relieved comfortable grateful delicious attractive optimistic
+appropriate suitable reasonable fair rational logical sensible desirable ideal acceptable optimal plausible normal
+accurate precise concrete specific explicit definitive
+obvious apparent visible distinct noticeable vivid prominent explicit observable transparent
+intelligent wise capable creative competent curious intellectual skilled mature
+renowned prominent influential authoritative popular superior outstanding
+quiet silent calm peaceful gentle steady stable shy smooth
+active dynamic aggressive eager passionate ambitious willing voluntary
+rapid sudden immediate urgent brief recent direct
+ancient traditional historical previous primitive prehistoric outdated prior
+modern recent contemporary
+beneficial helpful effective valuable productive profitable efficient practical favorable worthwhile precious expensive conducive lucrative fruitful constructive functional utilitarian convenient successful wealthy
+harmful dangerous severe serious harsh destructive adverse disastrous painful violent aggressive negative extreme intense
+complex impossible
+equal similar identical equivalent comparable homogeneous common neutral fair
+internal external domestic
+mental emotional spiritual psychological intellectual cognitive sensory perceptual
+personal private independent respective subjective
+public collective communal cooperative collaborative bilateral common official political interpersonal universal
+constant continuous permanent eternal steady consistent endless repetitive enduring periodic regular daily infinite indefinite temporal
+sincere genuine faithful reliable responsible actual
+conscious aware careful cautious attentive sensitive thorough curious
+vulnerable delicate gentle sensitive immature
+artificial synthetic
+abstract vague theoretical indefinite uncertain superficial
+ultimate definitive paramount
+initial primary prior previous
+trivial minimal incidental superficial unnecessary mundane subservient
+uncertain unlikely unstable doubtful irregular unexpected unfamiliar malleable
+awkward embarrassed ashamed disappointed boring nervous apologetic
+available accessible capable acceptable intelligible
+superior dominant predominant powerful influential potent competitive intense overwhelming irresistible
+ecological environmental biological organic
+economic financial commercial industrial
+ethical moral
+innate inherent indigenous native genetic
+contradictory conflicting paradoxical antithetical contentious divisive disparate dissimilar discrete antagonistic contrary irrelevant
+inadequate incomplete inefficient insufficient inferior inaccurate undesirable problematic misguided crude false
+comprehensive universal intensive cumulative broad
+experimental empirical scientific theoretical
+solid strict
+creative innovative imaginative artistic
+deliberate conscious voluntary explicit
+straightforward concise direct
+persuasive plausible logical
+inseparable interrelated relevant
+accidental incidental unexpected unintended involuntary
+formal official conventional
+physical medical healthy
+verbal linguistic
+structural functional
+visual visible
+legal official
+extra additional
+remote distant
+minimal moderate
+selective respective
+rural agricultural
+flexible malleable adaptive
+unnecessary irrelevant
+invisible absent empty
+sustainable renewable reliable permanent
+impoverished lonely empty
+centralized autocratic coercive
+exploratory experimental analytic
+renewable disposable
+nearly approximately roughly relatively slightly
+completely entirely absolutely purely solely exactly precisely literally
+certainly obviously absolutely necessarily exactly inevitably explicitly
+especially notably exceptionally
+eventually ultimately subsequently consequently
+generally typically largely mainly primarily commonly predominantly widely universally frequently invariably
+gradually steadily increasingly slightly
+immediately suddenly directly
+originally initially previously recently currently
+therefore hence consequently thereby
+furthermore moreover additionally likewise similarly
+extremely considerably significantly deeply substantially tremendously enormously profoundly exceptionally dramatically seriously sharply desperately notably radically
+frequently regularly constantly repeatedly occasionally persistently consistently steadily alternately
+carefully gently quietly secretly
+properly accurately exactly precisely effectively efficiently successfully
+perhaps presumably arguably admittedly
+similarly likewise equally respectively
+unexpectedly surprisingly accidentally suddenly unfortunately ironically
+merely purely solely
+essentially fundamentally necessarily inevitably invariably radically
+rarely seldom occasionally sparingly
+independently solely
+readily willingly easily preferably actively
+reluctantly uneasily unfortunately
+intentionally explicitly consciously strategically selectively
+involuntarily subconsciously intuitively passively automatically accidentally
+strictly firmly closely
+rationally objectively intuitively
+simultaneously mutually respectively
+nevertheless otherwise instead conversely
+safely firmly
+sincerely seriously deeply
+`;
+const N = 20, NAME = {1:'쉬움', 2:'보통', 3:'어려움'};
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+/* 뜻에서 핵심 글자를 뽑아 겹치는 보기를 막는다 */
+const STOP = new Set('하다 되다 있는 없는 있다 있을 수 할 것 주다 내다 매우 보다 어떤 받을 만한 만하다 않는 같은 하는 이루어져 상태 상태로 자원 등을 좋지 쪽으로 마음속에 다른 데로 가장 거의 엄청난 의 인 는 할 일 를 을 력 성 율 서 물'.split(' '));
+const stems = g => new Set(g.replace(/[()~]/g, ' ').split(/[ ,]+/).filter(t => t && !STOP.has(t))
+  .map(t => (t.replace(/(하다|되다|시키다|한|하게|히|적인|적으로|의|로운|스러운|스럽게)$/, '') || t).slice(0, 2)));
+const W = DATA.trim().split('\n').map(l => { const [s, p, w, g] = l.trim().split('|'); return {s: +s, p, w, g, k: stems(g)}; });
+const BY = new Map(W.map(x => [x.w, x]));
+SIMILAR.trim().split('\n').forEach((l, i) => l.trim().split(' ').forEach(w => BY.get(w)?.k.add('#' + i)));
+const clash = (a, b) => { for (const k of a.k) if (b.k.has(k)) return true; return false; };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const level = s => W.filter(x => x.s === s);
+const options = x => {
+  const pick = [x];
+  for (const o of shuffle(W.filter(o => o.s === x.s && o.p === x.p))) if (pick.length < 5 && !pick.some(q => q === o || clash(q, o))) pick.push(o);
+  return shuffle(pick).map(o => o.w);
+};
+
+/* 푼 단어 기록은 이 휴대폰(브라우저)에만 저장 */
+let rec = {dir: 'ek', seen: {}};
+try { rec = {...rec, ...JSON.parse(localStorage.getItem('suneung-voca') || '{}')}; } catch {}
+const save = () => { try { localStorage.setItem('suneung-voca', JSON.stringify(rec)); } catch {} };
+const seenOf = s => new Set((rec.seen[rec.dir + s] || []).filter(w => BY.get(w)?.s === s));
+
+let S = {view: 'home'}, timer = 0;
+const stars = n => '<span class="st" role="img" aria-label="별 ' + n + '개">' + [1, 2, 3].map(i => `<svg viewBox="0 0 24 24" class="${i <= n ? 'on' : ''}"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>`).join('') + '</span>';
+
+function begin(s, words) {
+  if (!words) {
+    const seen = seenOf(s); let rest = level(s).filter(x => !seen.has(x.w));
+    if (!rest.length) { rec.seen[rec.dir + s] = []; save(); rest = level(s); }
+    words = shuffle(rest).slice(0, N).map(x => x.w);
+  }
+  S = {view: 'quiz', s, dir: rec.dir, deck: shuffle([...words]), i: 0, marks: [], pick: null, ops: null};
+  if (location.hash !== '#quiz') location.hash = 'quiz';
+  draw();
+}
+function choose(w) {
+  if (S.view !== 'quiz' || S.pick) return;
+  const a = S.deck[S.i], ok = w === a, k = S.dir + S.s;
+  S.pick = w; S.marks[S.i] = ok;
+  rec.seen[k] = [...new Set([...(rec.seen[k] || []), a])]; save();
+  draw();
+  $('say').textContent = ok ? '정답' : '오답. 정답은 ' + (S.dir === 'ek' ? BY.get(a).g : a);
+  if (ok) timer = setTimeout(next, 750); else $('next').focus({preventScroll: true});
+}
+function next() {
+  clearTimeout(timer);
+  if (S.view !== 'quiz' || !S.pick) return;
+  S.i++; S.pick = null; S.ops = null;
+  if (S.i >= S.deck.length) S.view = 'end';
+  draw(); scrollTo(0, 0);
+  if (S.view === 'quiz') $('ask').focus({preventScroll: true});
+}
+function goHome() { clearTimeout(timer); S = {view: 'home'}; if (location.hash === '#quiz') location.hash = ''; draw(); scrollTo(0, 0); }
+
+function draw() {
+  for (const v of ['home', 'quiz', 'end']) $(v).hidden = S.view !== v;
+  if (S.view === 'home') {
+    for (const d of ['ek', 'ke']) $(d).setAttribute('aria-pressed', rec.dir === d);
+    $('levels').innerHTML = [1, 2, 3].map(s => { const t = level(s).length, n = seenOf(s).size;
+      return `<button type="button" id="lv${s}" data-s="${s}">${stars(s)}<b>${NAME[s]}</b><small>${n ? n + ' / ' : ''}${t}단어</small><i style="width:${n / t * 100}%"></i></button>`; }).join('');
+    return;
+  }
+  const dirName = S.dir === 'ek' ? '영어 → 우리말' : '우리말 → 영어';
+  if (S.view === 'quiz') {
+    const x = BY.get(S.deck[S.i]), ek = S.dir === 'ek', done = !!S.pick, right = S.pick === x.w;
+    S.ops = S.ops || options(x);
+    $('lvl').innerHTML = stars(S.s);
+    $('cnt').textContent = (S.i + 1) + ' / ' + S.deck.length;
+    $('omr').innerHTML = S.deck.map((_, i) => `<span class="${i === S.i && !done ? 'now' : S.marks[i] === true ? 'o' : S.marks[i] === false ? 'x' : ''}"></span>`).join('');
+    const q = $('ask'); q.textContent = ek ? x.w : x.g; q.className = ek ? 'en' : ''; q.lang = ek ? 'en' : 'ko';
+    q.style.fontSize = ek ? Math.min(48, 600 / x.w.length) + 'px' : '';
+    $('ops').className = 'op' + (done ? ' done' : '');
+    $('ops').innerHTML = S.ops.map((w, i) => { const o = BY.get(w), c = !done ? '' : w === x.w ? 'good' : w === S.pick ? 'bad' : '';
+      return `<button type="button" id="op${i + 1}" data-w="${esc(w)}" class="${ek ? '' : 'en'} ${c}" ${done ? 'aria-disabled="true"' : ''}><em>${i + 1}</em><s>${esc(ek ? o.g : w)}</s><small>${done && !right ? esc(ek ? w : o.g) : ''}</small></button>`; }).join('');
+    $('next').classList.toggle('off', !done || right);
+    $('next').textContent = S.i + 1 < S.deck.length ? '다음 문제' : '결과 보기';
+    return;
+  }
+  const miss = S.deck.filter((_, i) => !S.marks[i]), good = S.deck.length - miss.length;
+  $('elvl').innerHTML = stars(S.s); $('edir').textContent = dirName;
+  $('score').innerHTML = good + ' <span>/ ' + S.deck.length + '</span>';
+  $('mt').textContent = miss.length ? '틀린 단어 ' + miss.length + '개' : '모두 맞혔습니다.';
+  $('miss').hidden = !miss.length;
+  $('miss').innerHTML = miss.map(w => `<li><span class="en" lang="en">${esc(w)}</span><span>${esc(BY.get(w).g)}</span></li>`).join('');
+  $('again').hidden = !miss.length;
+  $('more').className = miss.length ? 'go line' : 'go';
+}
+
+for (const d of ['ek', 'ke']) $(d).onclick = () => { rec.dir = d; save(); draw(); };
+$('levels').onclick = e => { const b = e.target.closest('button'); if (b) begin(+b.dataset.s); };
+$('ops').onclick = e => { const b = e.target.closest('button'); if (b) choose(b.dataset.w); };
+$('next').onclick = next; $('back').onclick = goHome; $('home2').onclick = goHome;
+$('again').onclick = () => begin(S.s, S.deck.filter((_, i) => !S.marks[i]));
+$('more').onclick = () => begin(S.s);
+addEventListener('hashchange', () => { if (location.hash !== '#quiz' && S.view !== 'home') { clearTimeout(timer); S = {view: 'home'}; draw(); } });
+addEventListener('keydown', e => { if (S.view === 'quiz' && !S.pick && /^[1-5]$/.test(e.key)) choose(S.ops[e.key - 1]); });
+
+const boot = d => {
+  if (d && d.view && d.view !== 'home' && (d.deck || []).every(w => BY.has(w)) && (d.ops || []).every(w => BY.has(w))) { S = d; if (S.pick && S.marks[S.i]) { draw(); timer = setTimeout(next, 750); return; } }
+  else if (location.hash === '#quiz') history.replaceState(null, '', location.pathname + location.search);
+  draw();
+};
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => S);
+if (hot?.ready) hot.ready(boot); else boot(hot?.data);
+}
+</script>
+</body>
+</html>
